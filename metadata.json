@@ -1,0 +1,6 @@
+{
+  "name": "Echo Reminders",
+  "description": "A smart message scheduling and future reminders application that helps you schedule alerts, work timelines, health pings, and future personal messages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

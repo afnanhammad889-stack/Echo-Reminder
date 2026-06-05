@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with login session state",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "description": "The unique username of the profile" },
+        "email": { "type": "string", "description": "The email of the profile" },
+        "passwordHash": { "type": "string", "description": "Entered simple password value" },
+        "fullName": { "type": "string", "description": "Display name of the user" },
+        "isLoggedIn": { "type": "boolean", "description": "Indicates current logged in status" }
+      },
+      "required": ["username", "email", "passwordHash", "fullName"]
+    },
+    "Reminder": {
+      "title": "Reminder",
+      "description": "A scheduled message or alert reminder",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the alert" },
+        "message": { "type": "string", "description": "Content body to notify" },
+        "targetTime": { "type": "integer", "description": "Epoch timestamp of when alert triggers" },
+        "repeatType": { "type": "string", "enum": ["NONE", "DAILY", "WEEKLY", "MONTHLY"], "description": "The recurrence cycle" },
+        "category": { "type": "string", "enum": ["General", "Work", "Personal", "Health", "Future Message"], "description": "The filter category" },
+        "isActive": { "type": "boolean", "description": "True if active to trigger" },
+        "isSent": { "type": "boolean", "description": "True if already sent" },
+        "recipient": { "type": "string", "description": "Target recipient for Future Message" },
+        "createdAt": { "type": "integer", "description": "Epoch of reminder creation" },
+        "userId": { "type": "string", "description": "Belongs to username or profile UID" }
+      },
+      "required": ["title", "message", "targetTime", "repeatType", "category", "isActive", "isSent", "createdAt", "userId"]
+    }
+  },
+  "firestore": {
+    "/users/{username}": {
+      "schema": "UserProfile",
+      "description": "Collection of user profiles keying on username"
+    },
+    "/reminders/{reminderId}": {
+      "schema": "Reminder",
+      "description": "Collection of scheduled alerts linked to specific user sessions"
+    }
+  }
+}
